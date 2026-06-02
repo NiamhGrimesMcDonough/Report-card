@@ -12,7 +12,7 @@ int main(){
     cout << "Enter name: ";
     cin >> name;
     cout << "Enter subjects: ";
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < 6; i++) {
         string subject;
         cin >> subject;
         subjects.push_back(subject);

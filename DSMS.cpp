@@ -21,6 +21,19 @@ string GetName(){
     cin >> name;
     return name;
 }
+// Takes in number of absences and returns it
+string GetAbsences(){
+    string absences;
+    cout << "Enter number of absences: ";
+    cin >> absences;
+    return absences;
+}
+string GetSchoolDays(){
+    string schoolDays;
+    cout << "Enter number of days school was open total: ";
+    cin >> schoolDays;
+    return schoolDays;
+}
 // Takes in 6 grades and returns a list of them
 list<string> GetGrades(){
     list<string> grades;
@@ -34,7 +47,7 @@ list<string> GetGrades(){
 }
 
 // Takes in name, 6 subjects, and 6 grades and writes to a file
-int WriteToFile(list<string> grades, list<string> subjects, string name){
+int WriteToFile(string schooldays, string absences, list<string> grades, list<string> subjects, string name){
     // Print to file
     ofstream outFile("report_card.txt");
     outFile << "Report Card for " << name << endl << endl;
@@ -46,11 +59,12 @@ int WriteToFile(list<string> grades, list<string> subjects, string name){
         ++subIt;
         ++gradeIt;
     }
+    outFile << endl << "Attendance: " << absences << " out of " << schooldays << " days" << endl;
     outFile.close();
     return 0;
 }
 
 int main(){
-    WriteToFile(GetGrades(), GetSubjects(), GetName());
+    WriteToFile(GetSchoolDays(), GetAbscences(), GetGrades(), GetSubjects(), GetName());
     return 0;
 }
